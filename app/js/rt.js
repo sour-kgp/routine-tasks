@@ -1,0 +1,120 @@
+// Routine Tasks web: the few things only the browser can do. Everything else is C# (Blazor).
+// - kv*: a small key/value store in IndexedDB (this browser's copy of the tasks)
+// - token: Google Identity Services token client (Drive appDataFolder scope only); kept in memory only
+// - notifications, file download
+// Never run inside another site's frame (GitHub Pages can't send a header that forbids it): a page that
+// framed this app could trick clicks on its buttons. Show a link to open it directly instead.
+if (window.top !== window.self) {
+  document.addEventListener("DOMContentLoaded", () => {
+    const p = document.createElement("p");
+    p.style.cssText = "font:16px system-ui;padding:24px";
+    p.append("Routine Tasks can only be used in its own tab. ");
+    const a = Object.assign(document.createElement("a"), { href: location.href, target: "_blank", rel: "noopener", textContent: "Open it" });
+    p.append(a);
+    document.body.replaceChildren(p);
+  });
+  throw new Error("Routine Tasks: shown inside another page's frame; stopped.");
+}
+
+// Offline support and "Add to Home Screen" (the published worker caches the app's files).
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js", { updateViaCache: "none" }).catch(() => {});
+
+window.rt = (() => {
+  // ── IndexedDB key/value ───────────────────────────────────────────────
+  let dbp = null;
+  function db() {
+    if (!dbp) dbp = new Promise((resolve, reject) => {
+      const r = indexedDB.open("routine-tasks", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("kv");
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+    });
+    return dbp;
+  }
+  async function tx(mode, fn) {
+    const d = await db();
+    return new Promise((resolve, reject) => {
+      const t = d.transaction("kv", mode);
+      const req = fn(t.objectStore("kv"));
+      t.oncomplete = () => resolve(req ? req.result : undefined);
+      t.onerror = () => reject(t.error);
+    });
+  }
+  const kvGet = (k) => tx("readonly", (s) => s.get(k)).then((v) => (v === undefined ? null : v));
+  const kvSet = (k, v) => tx("readwrite", (s) => s.put(v, k));
+  const kvDel = (k) => tx("readwrite", (s) => s.delete(k));
+  const kvClear = () => tx("readwrite", (s) => s.clear());
+
+  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+  // ── Google sign-in (token model). The access token is kept in memory only. ──
+  let gisReady = null;
+  function loadGis() {
+    if (!gisReady) gisReady = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client";
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => { gisReady = null; reject(new Error("Couldn't load Google sign-in. Check the internet connection.")); };
+      document.head.appendChild(s);
+    });
+    return gisReady;
+  }
+  // Must be started from a click (Google opens a small window). prompt: "" (no screen when already allowed),
+  // "select_account" (choose an account), "consent".
+  async function token(clientId, scope, hint, prompt) {
+    await loadGis();
+    return new Promise((resolve, reject) => {
+      const client = google.accounts.oauth2.initTokenClient({
+        client_id: clientId, scope, login_hint: hint || undefined, prompt: prompt ?? "",
+        callback: (r) => (r.error ? reject(new Error(r.error_description || r.error)) : resolve({ token: r.access_token, expiresIn: Number(r.expires_in || 3600) })),
+        error_callback: (e) => reject(new Error(e && e.type === "popup_closed" ? "The Google window was closed." : (e && e.message) || "Google sign-in failed.")),
+      });
+      client.requestAccessToken();
+    });
+  }
+  async function revoke(accessToken) {
+    try { await loadGis(); google.accounts.oauth2.revoke(accessToken, () => {}); } catch { }
+  }
+
+  // ── Files and notifications ───────────────────────────────────────────
+  function saveFile(name, mime, b64data) {
+    const blob = new Blob([unb64(b64data)], { type: mime || "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  function openFile(name, mime, b64data) {
+    const blob = new Blob([unb64(b64data)], { type: mime || "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const w = window.open(url, "_blank");
+    if (!w) saveFile(name, mime, b64data);
+    setTimeout(() => URL.revokeObjectURL(url), 120000);
+  }
+  async function notifyPermission() {
+    if (!("Notification" in window)) return "unsupported";
+    if (Notification.permission === "default") return await Notification.requestPermission();
+    return Notification.permission;
+  }
+  function notify(title, body, tag) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return false;
+    new Notification(title, { body, tag, icon: "icon-192.png" });
+    return true;
+  }
+  function theme(vars, dark) {
+    const r = document.documentElement;
+    for (const [k, v] of Object.entries(vars)) r.style.setProperty(k, v);
+    r.style.colorScheme = dark ? "dark" : "light";
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m && vars["--header"]) m.setAttribute("content", vars["--header"]);
+  }
+  const prefersDark = () => window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const scrollIntoView = (id) => document.getElementById(id)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  const topOf = (id) => { const e = document.getElementById(id); return e ? e.getBoundingClientRect().top : null; };
+  const scrollBy = (id, dy) => { const e = document.getElementById(id); if (e) e.scrollTop += dy; };
+  const focus = (id) => document.getElementById(id)?.focus();
+
+  return { kvGet, kvSet, kvDel, kvClear, token, revoke, saveFile, openFile,
+    notifyPermission, notify, theme, prefersDark, scrollIntoView, topOf, scrollBy, focus };
+})();

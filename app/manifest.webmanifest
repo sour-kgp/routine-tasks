@@ -1,0 +1,16 @@
+{
+  "name": "Routine Tasks",
+  "short_name": "Routine Tasks",
+  "description": "Recurring tasks and routines, synced through your own Google Drive.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef6fc",
+  "theme_color": "#e3f0fa",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" }
+  ]
+}

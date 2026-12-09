@@ -1,0 +1,2 @@
+# Store every file exactly as built: the web app checks file hashes.
+* -text
