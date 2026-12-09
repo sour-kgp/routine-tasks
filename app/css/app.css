@@ -336,7 +336,9 @@ button.sync:hover { background: color-mix(in srgb, var(--text-mid) 10%, transpar
     .only-narrow { display: inline-flex; }
     .header { gap: 8px; padding: 6px 8px; min-height: 52px; }
     .clock { font-size: 22px; }
-    .clock-sep, .date-line, .sync:not(.warn), .round-btn.account { display: none; }
+    .clock-sep, .date-line, .sync:not(.warn) { display: none; }
+    .round-btn.account { width: 30px; height: 30px; margin-right: 4px; }
+    .round-btn.account .avatar { width: 30px !important; height: 30px !important; }
     .dateinfo { flex: 1; }
     .header-right { gap: 2px; }
     .sidebar { position: absolute; top: 0; bottom: 0; left: 0; z-index: 20; transform: translateX(-105%); transition: transform .18s ease; box-shadow: 4px 0 20px rgba(0,0,0,.15); width: 270px; }
