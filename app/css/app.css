@@ -75,6 +75,9 @@ textarea.field { width: 100%; resize: vertical; line-height: 1.4; }
 .icon-btn.has { color: var(--accent); }
 .round-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--accent-bg); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
 .round-btn.big { width: 46px; height: 46px; flex: none; }
+.round-btn.account { padding: 0; overflow: hidden; }
+.avatar { flex: none; border-radius: 50%; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .file-btn { position: relative; overflow: hidden; }
 .file-btn input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
 .check-lbl { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
