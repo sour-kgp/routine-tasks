@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "feaEKbBE-YRsDUid8",
+  "version": "polVYbnO-YRsDUid8",
   "assets": [
     {
       "hash": "sha256-uVrEoBgtKi01ttPW7jWrTruZWLMSH942kO81+kuiOvI=",
@@ -222,7 +222,7 @@ self.assetsManifest = {
       "url": "config.json"
     },
     {
-      "hash": "sha256-PPh/q9sgLUSGn4DWXn50ce3jXrbekQKRsSgwQbovZHw=",
+      "hash": "sha256-ycxISBD3EycEfc+2iGy8Bfn2pjrsYsAO3C2kn6pAs00=",
       "url": "css/app.css"
     },
     {
