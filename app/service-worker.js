@@ -1,4 +1,4 @@
-/* Manifest version: TIvNcLkd */
+/* Manifest version: OcDWPll4 */
 // Caution! Be sure you understand the caveats before publishing an application with
 // offline support. See https://aka.ms/blazor-offline-considerations
 
