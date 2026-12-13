@@ -115,6 +115,19 @@ window.rt = (() => {
   const scrollBy = (id, dy) => { const e = document.getElementById(id); if (e) e.scrollTop += dy; };
   const focus = (id) => document.getElementById(id)?.focus();
 
+  // ── Clipboard ──
+  // The async clipboard can be refused (embedded browsers, some permission settings): fall back to a selection copy.
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return; } catch { /* try the fallback below */ }
+    const t = Object.assign(document.createElement("textarea"), { value: text, readOnly: true });
+    t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.append(t);
+    t.select();
+    const ok = document.execCommand("copy");
+    t.remove();
+    if (!ok) throw new Error("This browser blocked copying to the clipboard.");
+  }
+
   return { kvGet, kvSet, kvDel, kvClear, token, revoke, saveFile, openFile,
-    notifyPermission, notify, theme, prefersDark, scrollIntoView, topOf, scrollBy, focus };
+    notifyPermission, notify, theme, prefersDark, scrollIntoView, topOf, scrollBy, focus, copyText };
 })();
