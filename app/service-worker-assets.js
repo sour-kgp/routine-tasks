@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "CWhrf8Aa-_4DHu9vo",
+  "version": "13B98EQG-6ZkCSx7m",
   "assets": [
     {
       "hash": "sha256-r3xHpln+krQTBZHfuXn/SGbtPfFj7bVINUWEVYKYLGU=",
@@ -74,12 +74,12 @@ self.assetsManifest = {
       "url": "_framework/Microsoft.JSInterop.nuyao6tm2s.wasm"
     },
     {
-      "hash": "sha256-/YTe8i4gBq9xmye+K9noo0h5Xyw/iNZomayMczMPCQw=",
-      "url": "_framework/RoutineTasks.Core.9loq2tvf3i.wasm"
+      "hash": "sha256-iU8PaDBWjPTOyeXa90xQWK62Suf6cX0NBCKWi0ZToJU=",
+      "url": "_framework/RoutineTasks.Core.jpyvfc5ujs.wasm"
     },
     {
-      "hash": "sha256-O4Yj9X/pdsMOre0QF4QlwGXc4n1Dq3jch6CmuTYfhh8=",
-      "url": "_framework/RoutineTasks.Web.zqn8olxf0s.wasm"
+      "hash": "sha256-fWIe6S2JBjvz5lPYtGW/jYL/Z9ip2pazR3jyb7/fH0M=",
+      "url": "_framework/RoutineTasks.Web.ra4bbutfar.wasm"
     },
     {
       "hash": "sha256-acAtsL5QPwyqiXCwBuouC6GznfXzdKlfi7qBwOaZJyA=",
@@ -170,8 +170,8 @@ self.assetsManifest = {
       "url": "_framework/System.Runtime.InteropServices.JavaScript.vyyy9pol73.wasm"
     },
     {
-      "hash": "sha256-OEzo9mC382oycJaGdGRZEEKXvDyl7YoAOwJw9FSiLIA=",
-      "url": "_framework/System.Runtime.g615r7ceqc.wasm"
+      "hash": "sha256-g3PcXVlZYHnb3aEnsKbPwbOY75n3Umtirn1Wrz/MPlc=",
+      "url": "_framework/System.Runtime.d4qt3k3ek9.wasm"
     },
     {
       "hash": "sha256-2MkTDve1wS8LgttznvWx/vI5OcGkmWEPvP50O0uZJKg=",
@@ -210,10 +210,6 @@ self.assetsManifest = {
       "url": "_framework/blazor.webassembly.js.map"
     },
     {
-      "hash": "sha256-5/U2fR274yfHbKWWPfBtxdUCEHDn7yPs2h5Pz9AFiP8=",
-      "url": "_framework/dotnet.9k4swhwsn1.js"
-    },
-    {
       "hash": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
       "url": "_framework/dotnet.native.816pn5h37b.js"
     },
@@ -224,6 +220,10 @@ self.assetsManifest = {
     {
       "hash": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
       "url": "_framework/dotnet.runtime.er77secmon.js"
+    },
+    {
+      "hash": "sha256-Yf6yY5ceBug5SNSJNYeSlYnF6XEViExp0GU90tYGze4=",
+      "url": "_framework/dotnet.xkf2jojff2.js"
     },
     {
       "hash": "sha256-eZuX0pntrUwNrAmFCMwpxJjFA3/Myi/rW2x9mEZ+Mbg=",
@@ -242,7 +242,7 @@ self.assetsManifest = {
       "url": "config.json"
     },
     {
-      "hash": "sha256-YXoAtf5WRp3GU7i/w/z53j1hlBYaCYYmvjMPy3vskEU=",
+      "hash": "sha256-pBif8mataaYm50JsK1ysoxJ4VZECXgW1HHXWLibYPxQ=",
       "url": "css/app.css"
     },
     {
@@ -254,8 +254,12 @@ self.assetsManifest = {
       "url": "icon-512.png"
     },
     {
-      "hash": "sha256-/4DHu9vomNGzxPJwUoljDiZoaszIEPV33JfEyYdLy1Q=",
+      "hash": "sha256-6ZkCSx7mrC3Fr2FYnlsXuOhaxMTThD+AS5OyZ7KGTRg=",
       "url": "index.html"
+    },
+    {
+      "hash": "sha256-MSZZ6+D1RrsHScl2u0oyYQIqx9zv7ZlXOXfqR3ZV/48=",
+      "url": "js/drag.js"
     },
     {
       "hash": "sha256-3OSiVcGfiV+iAKtFRswoYZMABfylsCH0IBy0zolKhgc=",
