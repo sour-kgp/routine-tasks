@@ -167,6 +167,8 @@ button.sync:hover { background: color-mix(in srgb, var(--text-mid) 10%, transpar
 .card-row { display: flex; align-items: center; gap: 12px; padding: var(--row-y) 14px var(--row-y) 12px; cursor: pointer; }
 /* Dragging a task (js/drag.js): the row under the pointer, the line where it lands, the list it drops on */
 .card-row { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* With a mouse the name is selectable text, only as wide as its text; the rest of the row drags */
+@media (pointer: fine) { .card-name { user-select: text; -webkit-user-select: text; cursor: text; width: fit-content; max-width: 100%; } }
 .card.drag-source { opacity: .4; }
 .drag-ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: .92; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
 .drag-line { position: fixed; z-index: 61; height: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; }
@@ -210,6 +212,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .file-name { background: none; border: none; padding: 2px 0; color: var(--accent); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .file-name:hover { text-decoration: underline; }
 .file-size { color: var(--text-mid); font-size: 12px; white-space: nowrap; margin-right: auto; }
+.attach { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 
 /* Completed rows */
 .completed-pill { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 8px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-mid); font-weight: 600; }
@@ -319,6 +322,10 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .picker { display: flex; flex-wrap: wrap; gap: 4px; }
 .pick { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
 .pick.on { border: 2px solid var(--accent); }
+.pick.swatch { padding: 0; }
+.cat-custom { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--text-mid); }
+.cat-custom .own-icon { width: 64px; text-align: center; }
+.cat-custom input[type=color] { width: 44px; height: 32px; padding: 2px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: pointer; }
 .archive-box { background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--warning-text); border-radius: 10px; padding: 4px 16px; }
 .archive-box .cat-row { border-color: color-mix(in srgb, var(--warning-border) 50%, transparent); }
 .archive-head { width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: none; color: var(--warning-text); padding: 10px 0; text-align: left; flex-wrap: wrap; }
@@ -350,6 +357,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* Toasts */
+.update-bar { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 70; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: max-content; max-width: calc(100% - 24px); padding: 8px 12px; border-radius: 8px; font-size: 14px; background: var(--surface); color: var(--text); border: 1px solid var(--accent); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
 .toasts { position: fixed; bottom: max(60px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 50; width: min(520px, calc(100% - 24px)); pointer-events: none; }
 .toast { padding: 10px 14px; border-radius: 8px; color: #fff; background: #37475a; box-shadow: 0 6px 20px rgba(0,0,0,.2); cursor: pointer; font-size: 14px; pointer-events: auto; }
 .toast-success { background: #2e7d55; }

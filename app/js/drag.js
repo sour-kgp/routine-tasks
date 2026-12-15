@@ -1,5 +1,6 @@
 // Routine Tasks web: drag a task to another place in the list, or onto a list in the sidebar.
-// Mouse/pen: press and move. Touch: press and hold, then move (a plain swipe still scrolls).
+// Mouse/pen: press and move; on the task's name that selects its text instead, like the Windows app.
+// Touch: press and hold, then move (a plain swipe still scrolls).
 // Only shows where the task will land; the C# side (MainView.Drag.cs) saves it and redraws the list.
 window.rtDrag = (() => {
   const HOLD_MS = 350, MOVE_PX = 6, EDGE_PX = 48, DRAWER_PX = 28;
@@ -16,6 +17,7 @@ window.rtDrag = (() => {
     const row = e.target.closest?.(".card-row");
     const card = row?.closest(".card[data-task]");
     if (!card || isControl(e.target)) return;
+    if (e.pointerType !== "touch" && e.target.closest(".card-name")) return; // selecting the name
     press = { id: e.pointerId, touch: e.pointerType === "touch", x: e.clientX, y: e.clientY, card, row };
     if (press.touch) press.timer = setTimeout(() => start(press.x, press.y), HOLD_MS);
   }
@@ -129,6 +131,12 @@ window.rtDrag = (() => {
     if (press?.id === e.pointerId) cancelPress();
     if (drag?.id === e.pointerId) end(e.type === "pointerup");
   }
+
+  // Releasing the mouse after selecting a name must not open or close the task.
+  window.addEventListener("click", (e) => {
+    const name = e.target.closest?.(".card-name"), s = getSelection();
+    if (name && s && !s.isCollapsed && name.contains(s.anchorNode)) e.stopPropagation();
+  }, true);
 
   document.addEventListener("pointerdown", down);
   document.addEventListener("pointermove", move);
