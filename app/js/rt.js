@@ -36,13 +36,26 @@ window.rt = (() => {
     return new Promise((resolve, reject) => {
       const t = d.transaction("kv", mode);
       const req = fn(t.objectStore("kv"));
+      // A saved value the browser can no longer read fails here with the reason on the request, not on t.
+      const fail = () => reject(req?.error ?? t.error ?? new Error("The browser's storage didn't answer."));
       t.oncomplete = () => resolve(req ? req.result : undefined);
-      t.onerror = () => reject(t.error);
+      t.onerror = t.onabort = fail;
     });
   }
   const kvGet = (k) => tx("readonly", (s) => s.get(k)).then((v) => (v === undefined ? null : v));
   const kvSet = (k, v) => tx("readwrite", (s) => s.put(v, k));
   const kvDel = (k) => tx("readwrite", (s) => s.delete(k));
+  // Deletes the whole store, for when the browser can't write to it any more; the next use makes a new one.
+  async function kvReset() {
+    try { (await db()).close(); } catch { /* it never opened */ }
+    dbp = null;
+    await new Promise((resolve, reject) => {
+      const r = indexedDB.deleteDatabase("routine-tasks");
+      r.onsuccess = resolve;
+      r.onerror = () => reject(r.error);
+      r.onblocked = () => reject(new Error("Routine Tasks is open in another tab."));
+    });
+  }
   const kvClear = () => tx("readwrite", (s) => s.clear());
 
   const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -128,6 +141,6 @@ window.rt = (() => {
     if (!ok) throw new Error("This browser blocked copying to the clipboard.");
   }
 
-  return { kvGet, kvSet, kvDel, kvClear, token, revoke, saveFile, openFile,
+  return { kvGet, kvSet, kvDel, kvClear, kvReset, token, revoke, saveFile, openFile,
     notifyPermission, notify, theme, prefersDark, scrollIntoView, topOf, scrollBy, focus, copyText };
 })();

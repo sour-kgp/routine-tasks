@@ -1,4 +1,4 @@
-/* Manifest version: XAUrfsUi */
+/* Manifest version: EqUSUplv */
 // Caution! Be sure you understand the caveats before publishing an application with
 // offline support. See https://aka.ms/blazor-offline-considerations
 
@@ -51,8 +51,8 @@ async function onFetch(event) {
             && !manifestUrlList.some(url => url === event.request.url);
 
         const request = shouldServeIndexHtml ? 'index.html' : event.request;
-        const cache = await caches.open(cacheName);
-        cachedResponse = await cache.match(request);
+        // A damaged or cleaned-up cache: use the network instead of failing.
+        try { cachedResponse = await (await caches.open(cacheName)).match(request); } catch { }
     }
 
     return cachedResponse || fetch(event.request);
