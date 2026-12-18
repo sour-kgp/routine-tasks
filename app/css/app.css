@@ -89,15 +89,33 @@ textarea.field { width: 100%; resize: vertical; line-height: 1.4; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
 input[type=checkbox].tick, input[type=checkbox].box { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); flex: none; cursor: pointer; }
 input[type=checkbox].box { accent-color: var(--accent); }
+/* On/off switch, the same look as the Windows and Android apps. Checkboxes are kept for picking items. */
+input[type=checkbox].switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 40px; height: 22px; margin: 0;
+    border-radius: 11px; border: 2px solid var(--border-hover); background: var(--input); cursor: pointer; transition: background .15s, border-color .15s; }
+input[type=checkbox].switch::after { content: ""; position: absolute; top: 50%; left: 4px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border-hover); transform: translateY(-50%); transition: left .15s, width .15s, height .15s, background .15s; }
+input[type=checkbox].switch:checked { background: var(--accent); border-color: var(--accent); }
+input[type=checkbox].switch:checked::after { left: 20px; width: 14px; height: 14px; background: #fff; }
+input[type=checkbox].switch:focus-visible { outline: 2px solid var(--input-focus); outline-offset: 2px; }
+/* A heading (or sentence) on the left, its switch at the right edge. */
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; min-height: 26px; }
+.switch-row .lbl { margin-top: 0; }
+.remind-detail { display: flex; flex-direction: column; gap: 6px; }
+.remind-detail .row { flex-wrap: nowrap; }
+.remind-detail .date-field { min-width: 0; }
+.date-field span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 
 /* Shell: header on top, sidebar | list | editor */
 .shell { height: 100%; display: flex; flex-direction: column; }
 .topline { height: 1px; background: var(--text-sub); flex: none; }
 .header { flex: none; display: flex; align-items: center; gap: 16px; padding: 8px 22px 8px 28px; background: var(--header); border-bottom: 1px solid var(--border); padding-top: max(8px, env(safe-area-inset-top)); min-height: 58px; }
-.clock { font-size: 29px; font-weight: 600; letter-spacing: -.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.clock-sep { width: 1px; align-self: stretch; margin: 6px 0; background: var(--border); }
-.dateinfo { min-width: 0; flex: 1; }
-.dow { font-weight: 600; font-size: 13.5px; }
+.clock-group { display: flex; gap: 16px; flex: 1; min-width: 0; }
+.clock { font-size: 29px; font-weight: 600; letter-spacing: -.5px; white-space: nowrap; flex: none; align-self: center; }
+.clock-ampm { font-size: 14px; font-weight: 500; color: var(--text-mid); letter-spacing: 0; margin-left: 4px; }
+.clock-sep { width: 1px; align-self: stretch; margin: 6px 0; background: var(--border); flex: none; }
+.dateinfo { min-width: 0; flex: 1; line-height: 1.3; }
+.dow { font-weight: 600; font-size: 14px; }
+.task-count { color: var(--text-mid); font-size: 12.5px; white-space: nowrap; }
 .date-line { color: var(--text-mid); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .header-right { display: flex; align-items: center; gap: 10px; }
 .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
@@ -140,8 +158,10 @@ button.sync:hover { background: color-mix(in srgb, var(--text-mid) 10%, transpar
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
 .list-top { flex: none; padding: var(--list-top-y) 28px 6px; }
 .list-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: var(--head-gap); flex-wrap: wrap; }
-.list-icon { font-size: 18px; width: 22px; text-align: center; }
+.list-icon { font-size: 18px; width: 22px; text-align: center; display: inline-flex; justify-content: center; align-items: center; }
 .list-head h2 { font-size: 19px; }
+/* A drawn icon is centred on the title (on the baseline it sits too high); a category symbol stays on the baseline. */
+.list-head .list-icon:has(svg) { align-self: center; }
 .list-sub { color: var(--text-mid); font-size: 12.5px; }
 .toolbar { display: flex; gap: 9px; align-items: center; }
 .search-box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: var(--input); border: 1px solid var(--input-border); border-radius: 6px; padding: 0 10px; height: 32px; color: var(--text-mid); }
@@ -268,7 +288,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .date-field.disabled { opacity: .5; }
 .date-field input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .date-field input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.time { width: 110px; }
+.time { width: 124px; flex: none; }
 .hint { font-size: 12.5px; color: var(--accent); }
 .offer { display: flex; flex-direction: column; gap: 8px; background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--warning-text); border-radius: var(--radius); padding: 8px 10px; font-size: 13.5px; }
 .sub-head { margin-top: 4px; }
@@ -374,7 +394,8 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
     .only-narrow { display: inline-flex; }
     .header { gap: 8px; padding: 6px 8px; min-height: 52px; }
     .clock { font-size: 22px; }
-    .clock-sep, .date-line, .sync:not(.warn) { display: none; }
+    .clock-sep, .date-line, .task-count, .sync:not(.warn) { display: none; }
+    .clock-group { align-items: center; }
     .round-btn.account { width: 30px; height: 30px; margin-right: 4px; }
     .round-btn.account .avatar { width: 30px !important; height: 30px !important; }
     .dateinfo { flex: 1; }
