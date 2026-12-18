@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "uKZ5NLS+-ZZcsHigB",
+  "version": "12joQY8/-f3IQmpWE",
   "assets": [
     {
       "hash": "sha256-r3xHpln+krQTBZHfuXn/SGbtPfFj7bVINUWEVYKYLGU=",
@@ -74,12 +74,12 @@ self.assetsManifest = {
       "url": "_framework/Microsoft.JSInterop.nuyao6tm2s.wasm"
     },
     {
-      "hash": "sha256-bVJ9ivJDZXOTo1S040EQ1W5/VXTvrGTzkiOzp41W9Cs=",
-      "url": "_framework/RoutineTasks.Core.fdf7w5xo17.wasm"
+      "hash": "sha256-fA8kK0DgB9VF4Wt/qqoToDS4ERG/3wJuj7fd8c90DPs=",
+      "url": "_framework/RoutineTasks.Core.07svf08mze.wasm"
     },
     {
-      "hash": "sha256-Yurkmt3rd2tK/IBtepXkQhT2JEgHyikGWk+hipjp2Fs=",
-      "url": "_framework/RoutineTasks.Web.6b5ah0wstv.wasm"
+      "hash": "sha256-NdgvTKbdYJlGndOxzzlDXgg26jzt9ZZKv9VLk8Rvb7Q=",
+      "url": "_framework/RoutineTasks.Web.xdkork9g65.wasm"
     },
     {
       "hash": "sha256-acAtsL5QPwyqiXCwBuouC6GznfXzdKlfi7qBwOaZJyA=",
@@ -166,12 +166,12 @@ self.assetsManifest = {
       "url": "_framework/System.Private.Uri.56hmep9qyf.wasm"
     },
     {
-      "hash": "sha256-koMRQNWBSEB8k3WINCZXH+7eZARDxthRv1YgSH7+fIY=",
-      "url": "_framework/System.Runtime.67xqdf1a09.wasm"
-    },
-    {
       "hash": "sha256-h1Jht/9TRzAoUOdZn6oiNl9IR+Lu8L4TnTOWKVS0OcY=",
       "url": "_framework/System.Runtime.InteropServices.JavaScript.vyyy9pol73.wasm"
+    },
+    {
+      "hash": "sha256-kBadglrgPwv/GxFWbmgpiHCotecaPTBnxyPr9K9WTOo=",
+      "url": "_framework/System.Runtime.c5zi3tjneo.wasm"
     },
     {
       "hash": "sha256-2MkTDve1wS8LgttznvWx/vI5OcGkmWEPvP50O0uZJKg=",
@@ -210,8 +210,8 @@ self.assetsManifest = {
       "url": "_framework/blazor.webassembly.js.map"
     },
     {
-      "hash": "sha256-yce5wfxsHRdCpcVie0hk8JqImz6CyswHU/dnBdP5aZ8=",
-      "url": "_framework/dotnet.hy3j9tzf4a.js"
+      "hash": "sha256-4OECruvIKcX4STcT0OMP/AiW+UszR4VzQYXyClF+y9I=",
+      "url": "_framework/dotnet.cphqau0zcb.js"
     },
     {
       "hash": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
@@ -242,7 +242,7 @@ self.assetsManifest = {
       "url": "config.json"
     },
     {
-      "hash": "sha256-282xi0UCVLmrL7JhFOqi7OhFNw5Jx6GwnauJC1Z1lpM=",
+      "hash": "sha256-41AJ7b1+y5U8pa2K7u/tc0IldHsxzCh56Lnjm1qkh3s=",
       "url": "css/app.css"
     },
     {
@@ -254,7 +254,7 @@ self.assetsManifest = {
       "url": "icon-512.png"
     },
     {
-      "hash": "sha256-ZZcsHigB4cE0t27xPqjKoT/kYMd/PjgxYqgPoEGx+Fo=",
+      "hash": "sha256-f3IQmpWEfHfEtUDVMuFdEWUk9eTh8vIrbX0Z0SzIZas=",
       "url": "index.html"
     },
     {
