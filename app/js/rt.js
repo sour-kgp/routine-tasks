@@ -56,6 +56,9 @@ window.rt = (() => {
       r.onblocked = () => reject(new Error("Routine Tasks is open in another tab."));
     });
   }
+  const kvKeys = (prefix) => tx("readonly", (s) => s.getAllKeys(IDBKeyRange.bound(prefix, prefix + "\uffff")));
+  const persist = async () => { try { await navigator.storage?.persist?.(); } catch { /* the browser decides */ } };
+  const reload = () => location.reload();
   const kvClear = () => tx("readwrite", (s) => s.clear());
 
   const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -85,9 +88,6 @@ window.rt = (() => {
       });
       client.requestAccessToken();
     });
-  }
-  async function revoke(accessToken) {
-    try { await loadGis(); google.accounts.oauth2.revoke(accessToken, () => {}); } catch { }
   }
 
   // ── Files and notifications ───────────────────────────────────────────
@@ -141,6 +141,6 @@ window.rt = (() => {
     if (!ok) throw new Error("This browser blocked copying to the clipboard.");
   }
 
-  return { kvGet, kvSet, kvDel, kvClear, kvReset, token, revoke, saveFile, openFile,
+  return { kvGet, kvSet, kvDel, kvClear, kvReset, kvKeys, persist, reload, token, saveFile, openFile,
     notifyPermission, notify, theme, prefersDark, scrollIntoView, topOf, scrollBy, focus, copyText };
 })();
