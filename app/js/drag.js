@@ -1,6 +1,6 @@
 // Routine Tasks web: drag a task to another place in the list, or onto a list in the sidebar.
 // Mouse/pen: press and move; on the task's name that selects its text instead, like the Windows app.
-// Touch: press and hold, then move (a plain swipe still scrolls).
+// Touch: press and hold, then move (a plain swipe still scrolls); lifting without moving opens the task's menu.
 // Only shows where the task will land; the C# side (MainView.Drag.cs) saves it and redraws the list.
 window.rtDrag = (() => {
   const HOLD_MS = 350, MOVE_PX = 6, EDGE_PX = 48, DRAWER_PX = 28;
@@ -28,7 +28,12 @@ window.rtDrag = (() => {
       if (far && press.touch) return cancelPress(); // a swipe: let it scroll
       if (far) start(e.clientX, e.clientY);
     }
-    if (drag && e.pointerId === drag.id) { drag.x = e.clientX; drag.y = e.clientY; update(); }
+    if (drag && e.pointerId === drag.id) {
+      // A finger never lies quite still: until it really moves this is a press for the menu, not a drag.
+      if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) <= MOVE_PX) return;
+      drag.moved = true;
+      drag.x = e.clientX; drag.y = e.clientY; update();
+    }
   }
 
   function cancelPress() {
@@ -45,7 +50,7 @@ window.rtDrag = (() => {
     const line = Object.assign(document.createElement("div"), { className: "drag-line" });
     document.body.append(ghost, line);
     document.body.classList.add("dragging");
-    drag = { id, touch, task: card.dataset.task, dx: press.x - box.left, dy: press.y - box.top, x, y, ghost, line, drop: null };
+    drag = { id, touch, task: card.dataset.task, dx: press.x - box.left, dy: press.y - box.top, x, y, x0: x, y0: y, moved: !touch, ghost, line, drop: null };
     cancelPress();
     getSelection()?.removeAllRanges();
     if (touch) navigator.vibrate?.(15);
@@ -82,7 +87,7 @@ window.rtDrag = (() => {
     document.querySelector(`.card[data-task="${CSS.escape(task)}"]`)?.classList.add("drag-source");
 
     // Phones: the lists are in a drawer; touching the left edge opens it.
-    if (x < DRAWER_PX && !drag.drawer && matchMedia("(max-width: 820px)").matches) {
+    if (drag.moved && x < DRAWER_PX && !drag.drawer && matchMedia("(max-width: 820px)").matches) {
       drag.drawer = true;
       net.invokeMethodAsync("OnDragToDrawer");
     }
@@ -109,7 +114,7 @@ window.rtDrag = (() => {
     drag.drop = { before: before?.dataset.task ?? null, after: after?.dataset.task ?? null };
   }
 
-  function end(save) {
+  function end(save, eatMs = 50) {
     if (!drag) return;
     const { task, drop, ghost, line, frame } = drag;
     cancelAnimationFrame(frame);
@@ -122,14 +127,29 @@ window.rtDrag = (() => {
     // The browser sends a click after the drop; it must not open a task or a list.
     const eat = (e) => { e.stopPropagation(); e.preventDefault(); };
     window.addEventListener("click", eat, { capture: true, once: true });
-    setTimeout(() => window.removeEventListener("click", eat, { capture: true }), 50);
+    setTimeout(() => window.removeEventListener("click", eat, { capture: true }), eatMs);
     net?.invokeMethodAsync("OnTaskDropped", task, save ? drop?.list ?? null : null,
       save ? drop?.before ?? null : null, save ? drop?.after ?? null : null);
   }
 
   function up(e) {
     if (press?.id === e.pointerId) cancelPress();
-    if (drag?.id === e.pointerId) end(e.type === "pointerup");
+    if (drag?.id !== e.pointerId) return;
+    const { task, moved, x0, y0 } = drag, lifted = e.type === "pointerup";
+    end(lifted && moved, moved ? 50 : 300); // a late click must not close the menu or open the task
+    if (lifted && !moved) menu(task, x0, y0);
+  }
+
+  const menu = (task, x, y) => net?.invokeMethodAsync("OnTaskMenu", task, x, y);
+
+  // Right-click on a task: its menu. Selected text in the name keeps the browser's own menu (Copy).
+  function context(e) {
+    if (drag?.touch || press?.touch) return e.preventDefault();
+    const row = e.target.closest?.(".card-row"), card = row?.closest(".card[data-task]");
+    const s = getSelection();
+    if (!net || drag || !card || (s && !s.isCollapsed && row.contains(s.anchorNode))) return;
+    e.preventDefault();
+    menu(card.dataset.task, e.clientX, e.clientY);
   }
 
   // Releasing the mouse after selecting a name must not open or close the task.
@@ -143,7 +163,7 @@ window.rtDrag = (() => {
   document.addEventListener("pointerup", up);
   document.addEventListener("pointercancel", up);
   document.addEventListener("touchmove", (e) => { if (drag) e.preventDefault(); }, { passive: false });
-  document.addEventListener("contextmenu", (e) => { if (drag?.touch || press?.touch) e.preventDefault(); });
+  document.addEventListener("contextmenu", context);
   window.addEventListener("keydown", (e) => { if (drag && e.key === "Escape") { e.stopPropagation(); end(false); } }, true);
   window.addEventListener("blur", () => { cancelPress(); end(false); });
 
