@@ -91,6 +91,8 @@ textarea.field { width: 100%; resize: vertical; line-height: 1.4; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
 input[type=checkbox].tick, input[type=checkbox].box { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); flex: none; cursor: pointer; }
 input[type=checkbox].box { accent-color: var(--accent); }
+/* Without this a text box leaves an empty strip under itself (it sits on a text line). */
+textarea { display: block; }
 /* On/off switch, the same look as the Windows and Android apps. Checkboxes are kept for picking items. */
 input[type=checkbox].switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 40px; height: 22px; margin: 0;
     border-radius: 11px; border: 2px solid var(--border-hover); background: var(--input); cursor: pointer; transition: background .15s, border-color .15s; }
@@ -218,7 +220,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .row-block { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .note-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .note { margin-top: 4px; }
-.sub { display: flex; align-items: center; gap: 10px; padding: 3px 0; flex-wrap: wrap; cursor: pointer; }
+.sub { display: flex; align-items: center; gap: 0 10px; padding: 3px 0; flex-wrap: wrap; cursor: pointer; }
 .sub .done { text-decoration: line-through; color: var(--text-sub); }
 .sub-note { flex-basis: 100%; padding-left: 27px; font-size: 12.5px; color: var(--text-mid); white-space: pre-wrap; }
 .hist { display: grid; grid-template-columns: 10.5em 9em 1fr auto; gap: 2px 18px; align-items: baseline; padding: 4px 0; font-size: 13.5px; }
@@ -236,7 +238,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .file-size { color: var(--text-mid); font-size: 12px; white-space: nowrap; margin-right: auto; }
 
 /* Completed rows */
-.completed-pill { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 8px; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-mid); font-weight: 600; }
+.completed-pill { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-mid); font-weight: 600; }
 .completed-pill:hover { border-color: var(--border-hover); }
 .act { display: flex; align-items: center; gap: 14px; padding: var(--row-y) 14px var(--row-y) 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: var(--card-gap); }
 .act-check { flex: none; width: 21px; height: 21px; border-radius: 50%; background: var(--ok); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
@@ -274,7 +276,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .box-head > :first-child { min-width: 0; flex: 1; }
 /* Paste and Attach files: two small square icon buttons side by side, level with the block's title. */
-.attach { display: inline-flex; gap: 6px; flex: none; align-self: flex-start; }
+.attach { display: inline-flex; gap: 6px; flex: none; align-self: center; }
 .btn.icon-sq { width: 32px; height: 32px; min-height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 .box-title { font-weight: 600; color: var(--text-mid); font-size: 13.5px; }
 .box-hint { font-size: 12px; color: var(--text-mid); }
@@ -326,16 +328,16 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .card-title { font-weight: 600; font-size: 14.5px; }
 .acct { display: flex; align-items: center; gap: 12px; }
 .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.theme { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; text-align: left; }
+.theme { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 12px 9px; text-align: left; }
 .theme:hover { border-color: var(--border-hover); }
-.theme.on { border: 2px solid var(--accent); padding: 9px 11px; }
+.theme.on { border: 2px solid var(--accent); padding: 11px 11px 8px; }
 .theme.on .theme-name { color: var(--accent); }
 .swatches { display: flex; gap: 4px; margin-bottom: 6px; align-items: center; }
 .swatches span { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
 .swatches .half { border: 1.5px solid var(--text-mid); background: linear-gradient(90deg, var(--text-mid) 50%, transparent 50%); width: 12px; height: 12px; }
 .theme-name { font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
 .theme-desc { font-size: 12.5px; color: var(--text-mid); }
-.lines { display: flex; flex-direction: column; width: 80%; margin: 4px 0 10px; }
+.lines { display: flex; flex-direction: column; width: 80%; height: 28px; margin: 0 0 8px; }
 .lines span { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--accent) 25%, var(--surface)); }
 .theme.on .lines span { background: var(--accent); }
 .pw-form { display: flex; flex-direction: column; gap: 8px; max-width: 360px; margin-top: 4px; }
@@ -356,13 +358,16 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .archive-head { width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: none; color: var(--warning-text); padding: 10px 0; text-align: left; flex-wrap: wrap; }
 .archive-hint { font-size: 13px; color: var(--text-mid); }
 .bk-row { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--history-border); flex-wrap: wrap; }
+/* A row has its own space above and below, a button has no air of its own (letters do): even out the card. */
+.st-card:has(> .bk-row:last-child) { padding-bottom: 3px; }
+.st-card:has(> .row-actions:last-child), .st-card:has(> .btn:last-child), .st-card.about { padding-bottom: 17px; }
 .kind { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); margin-left: 6px; }
 .kind-safety { background: var(--warning-bg); color: var(--warning-text); }
 .kind-manual { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
-.about { flex-direction: row; gap: 16px; align-items: flex-start; }
+.about { flex-direction: row; gap: 16px; align-items: center; }
 .about img { border-radius: 12px; flex: none; }
 .about-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.about-name { font-size: 20px; font-weight: 600; }
+.about-name { font-size: 20px; font-weight: 600; line-height: 1.2; }
 .about-tag { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; }
 .about-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .about-links a.btn { text-decoration: none; }
@@ -438,9 +443,9 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .ask .modal-actions { margin-top: 6px; }
 .ask .modal-actions .btn { min-width: 96px; }
 .ask-options { display: flex; flex-direction: column; gap: 8px; }
-.ask-option { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.ask-option { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; }
 .ask-option > span { display: flex; flex-direction: column; gap: 2px; }
-.ask-option input { margin: 2px 0 0; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+.ask-option input { margin: 0; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
 .ask-option.on { border-color: var(--accent); background: var(--accent-bg); }
 .ask-option.off { opacity: .55; cursor: default; }
 .ask-type { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-mid); }
@@ -451,3 +456,5 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .act-row .btn { min-width: 104px; }
 .empty-start { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 12px; text-align: center; }
 .empty-start .row-actions { justify-content: center; margin: 4px 0; }
+/* On a phone the heading takes two lines, higher than the buttons: the same space under the note box as above the text */
+@media (max-width: 600px) { .d-block[data-paste=this-time] { padding-bottom: calc(var(--block-y) + 3px); } }
