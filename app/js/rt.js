@@ -110,10 +110,18 @@ window.rt = (() => {
     if (Notification.permission === "default") return await Notification.requestPermission();
     return Notification.permission;
   }
-  function notify(title, body, tag) {
+  // Chrome on Android refuses "new Notification" and only shows them through the service worker.
+  // false = it couldn't be shown; the app then shows the reminder inside the page.
+  async function notify(title, body, tag) {
     if (!("Notification" in window) || Notification.permission !== "granted") return false;
-    new Notification(title, { body, tag, icon: "icon-192.png" });
-    return true;
+    const options = { body, tag, icon: "icon-192.png" };
+    try { new Notification(title, options); return true; } catch { /* try the service worker */ }
+    try {
+      const worker = await navigator.serviceWorker?.getRegistration();
+      if (!worker?.active) return false;
+      await worker.showNotification(title, options);
+      return true;
+    } catch { return false; }
   }
   function theme(vars, dark) {
     const r = document.documentElement;
@@ -121,6 +129,17 @@ window.rt = (() => {
     r.style.colorScheme = dark ? "dark" : "light";
     const m = document.querySelector('meta[name="theme-color"]');
     if (m && vars["--header"]) m.setAttribute("content", vars["--header"]);
+  }
+  // Shown in Settings › About. Every browser also names others, so the most specific names come first.
+  function browserName() {
+    const ua = navigator.userAgent;
+    const find = (list) => list.map(([pattern, name]) => [ua.match(pattern), name]).find(([m]) => m);
+    const [app, name] = find([[/Edg\w*\/(\d+)/, "Microsoft Edge"], [/OPR\/(\d+)/, "Opera"],
+      [/SamsungBrowser\/(\d+)/, "Samsung Internet"], [/(?:Firefox|FxiOS)\/(\d+)/, "Firefox"],
+      [/(?:Chrome|CriOS)\/(\d+)/, "Chrome"], [/Version\/(\d+).*Safari/, "Safari"]]) ?? [null, "Unknown browser"];
+    const system = find([[/Android/, "Android"], [/iPhone|iPad/, "iPhone or iPad"], [/Windows/, "Windows"],
+      [/Mac OS X/, "Mac"], [/Linux/, "Linux"]])?.[1];
+    return name + (app ? ` ${app[1]}` : "") + (system ? `, ${system}` : "");
   }
   const prefersDark = () => window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const scrollIntoView = (id) => document.getElementById(id)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -142,5 +161,5 @@ window.rt = (() => {
   }
 
   return { kvGet, kvSet, kvDel, kvClear, kvReset, kvKeys, persist, reload, token, saveFile, openFile,
-    notifyPermission, notify, theme, prefersDark, scrollIntoView, topOf, scrollBy, focus, copyText };
+    notifyPermission, notify, theme, browserName, prefersDark, scrollIntoView, topOf, scrollBy, focus, copyText };
 })();

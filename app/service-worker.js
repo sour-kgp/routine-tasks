@@ -1,4 +1,4 @@
-/* Manifest version: xfzEEnj8 */
+/* Manifest version: nODkXI4L */
 // Caution! Be sure you understand the caveats before publishing an application with
 // offline support. See https://aka.ms/blazor-offline-considerations
 
@@ -6,6 +6,7 @@ self.importScripts('./service-worker-assets.js');
 self.addEventListener('install', event => event.waitUntil(onInstall(event)));
 self.addEventListener('activate', event => event.waitUntil(onActivate(event)));
 self.addEventListener('fetch', event => event.respondWith(onFetch(event)));
+self.addEventListener('notificationclick', event => event.waitUntil(onNotificationClick(event)));
 
 const cacheNamePrefix = 'offline-cache-';
 const cacheName = `${cacheNamePrefix}${self.assetsManifest.version}`;
@@ -56,4 +57,12 @@ async function onFetch(event) {
     }
 
     return cachedResponse || fetch(event.request);
+}
+
+// A reminder was tapped (Android): bring the open app to the front, or open it.
+async function onNotificationClick(event) {
+    event.notification.close();
+    const pages = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const app = pages.find(page => page.url.startsWith(baseUrl.href));
+    return app ? app.focus() : self.clients.openWindow(baseUrl.href);
 }
