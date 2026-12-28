@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "cRe2f17C-n7PHMnuQ",
+  "version": "JgKhvGY6-vvqnnlNN",
   "assets": [
     {
       "hash": "sha256-4vgogAHu+84ElPbzRVOvfwSDWq/cRNfa4vLg8G6wRY0=",
@@ -74,12 +74,12 @@ self.assetsManifest = {
       "url": "_framework/Microsoft.JSInterop.nuyao6tm2s.wasm"
     },
     {
-      "hash": "sha256-pbGYJRJMeNfIgrDmfsE1+O4vk+x6ssxyZWC3MCh/ITU=",
-      "url": "_framework/RoutineTasks.Core.bcefg6zpz7.wasm"
+      "hash": "sha256-VEfFktJHP8phvRuBYjXe0bBTBv5GKYbe7+TzL9srHgw=",
+      "url": "_framework/RoutineTasks.Core.sqxik2r9rs.wasm"
     },
     {
-      "hash": "sha256-vK011008OkNWuKHhrvPNtFVxKh9haQcraSUsWfXKT8U=",
-      "url": "_framework/RoutineTasks.Web.8xhw3ym2wg.wasm"
+      "hash": "sha256-I6wqMX/u7IKr4EObNHA+SqNn7bIBBJG+Opm7QJ7ed5c=",
+      "url": "_framework/RoutineTasks.Web.1zfckt5oqr.wasm"
     },
     {
       "hash": "sha256-acAtsL5QPwyqiXCwBuouC6GznfXzdKlfi7qBwOaZJyA=",
@@ -226,10 +226,6 @@ self.assetsManifest = {
       "url": "_framework/blazor.webassembly.js.map"
     },
     {
-      "hash": "sha256-5Ls7AO6v3Mi82JIAwX4dj/KXRk3fhtFyivezUqObrxc=",
-      "url": "_framework/dotnet.ck4sif9zps.js"
-    },
-    {
       "hash": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
       "url": "_framework/dotnet.native.816pn5h37b.js"
     },
@@ -240,6 +236,10 @@ self.assetsManifest = {
     {
       "hash": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
       "url": "_framework/dotnet.runtime.er77secmon.js"
+    },
+    {
+      "hash": "sha256-9hs5DgpuXvxyOx21reakrb+fnF2g7Iej+za2xnmAvkY=",
+      "url": "_framework/dotnet.uazhjjvxy8.js"
     },
     {
       "hash": "sha256-eZuX0pntrUwNrAmFCMwpxJjFA3/Myi/rW2x9mEZ+Mbg=",
@@ -258,7 +258,7 @@ self.assetsManifest = {
       "url": "config.json"
     },
     {
-      "hash": "sha256-LxabZvRjOdlbH3yYqOecYOS0WGvPt0tXUK4/JNn/iQg=",
+      "hash": "sha256-5kWceaHD+fR9BSUTAl34wdT9H6EAScoI8H0iCWryYiU=",
       "url": "css/app.css"
     },
     {
@@ -274,7 +274,7 @@ self.assetsManifest = {
       "url": "icon-512.png"
     },
     {
-      "hash": "sha256-n7PHMnuQBn8UJDkce+KXXZ317+rQsImSwO+1kX04IJQ=",
+      "hash": "sha256-vvqnnlNNMsyFY01r695hTrdfeUzui6Sl8tcWmymp518=",
       "url": "index.html"
     },
     {
@@ -286,7 +286,7 @@ self.assetsManifest = {
       "url": "js/drag.js"
     },
     {
-      "hash": "sha256-XSzGIZXvIadrbDhuZH31475xMLL1A1W6FDntBH2DRHk=",
+      "hash": "sha256-QzC+NDyrWNS961/3PDm9PCnks44bj9BcJv32cr8numQ=",
       "url": "js/folder.js"
     },
     {

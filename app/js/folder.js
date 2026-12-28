@@ -36,7 +36,8 @@ window.rtFolder = (() => {
     return out;
   }
   async function unseal(bytes, use) {
-    if (bytes.length < MARK.length + IV || MARK.some((b, i) => bytes[i] !== b)) throw fail("Damaged", "The file was changed.");
+    if (bytes.length < MARK.length + IV || MARK.some((b, i) => bytes[i] !== b))
+      throw fail("Damaged", "The file was changed.");
     const iv = bytes.subarray(MARK.length, MARK.length + IV);
     return new Uint8Array(await crypto.subtle.decrypt(cipher(iv, use), await key(), bytes.subarray(MARK.length + IV)));
   }
