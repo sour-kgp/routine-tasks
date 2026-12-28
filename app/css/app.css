@@ -479,3 +479,30 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 }
 @media (max-width: 430px) { .header-right:has(.pill) .connect-word { display: none; } }
 @media (max-width: 350px) { .header { gap: 4px; } .header .icon-btn { width: 28px; min-width: 0; padding-left: 0; padding-right: 0; justify-content: center; } }
+
+/* The background picture (Components/PictureSection.razor): the picture and a veil lie behind the whole app; the header
+   and the side list are nearly solid, cards are solid, and what lies directly on it gets its own colours. */
+.shell.has-pic { position: relative; isolation: isolate; }
+.back-pic { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); pointer-events: none; }
+.back-pic img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: var(--pic-strength); }
+.back-pic::after { content: ""; position: absolute; inset: 0; background: var(--veil); opacity: var(--veil-strength); }
+.has-pic .header, .has-pic .sidebar { background: color-mix(in srgb, var(--header) 92%, transparent); }
+.has-pic .main { background: transparent; }
+.has-pic .list-head h2, .has-pic .month-head { color: var(--on-pic); }
+.has-pic .list-icon { color: var(--on-pic) !important; } /* its own colour is set on the element */
+.has-pic .list-sub, .has-pic .month-count, .has-pic .main .empty, .has-pic .main .empty-start .muted,
+.has-pic .range-lbl, .has-pic .main .list-scroll > .link { color: var(--on-pic-mid); }
+.has-pic .empty-start h3 { color: var(--on-pic); }
+.has-pic .pill-btn:not(.active), .has-pic .completed-pill { background: var(--surface); }
+.pic-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.theme.pic { padding: 5px; align-items: stretch; gap: 4px; color: var(--text); cursor: pointer; }
+.theme.pic.on { padding: 4px; }
+.pic-view { height: 44px; border-radius: 5px; overflow: hidden; background: var(--bg); color: var(--text-mid); display: flex; align-items: center; justify-content: center; }
+.pic-view img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic-name { font-size: 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theme.pic.on .pic-name { color: var(--accent); font-weight: 600; }
+.strength { display: flex; align-items: center; gap: 14px; }
+.strength input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.strength .muted { width: 44px; text-align: right; }
+@media (max-width: 600px) { .pic-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) { .has-pic .sidebar { background: var(--header); } } /* a drawer over the list */
