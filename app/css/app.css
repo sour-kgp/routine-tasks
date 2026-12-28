@@ -158,7 +158,7 @@ button.sync:hover { background: color-mix(in srgb, var(--text-mid) 10%, transpar
 .month-head { display: flex; justify-content: space-between; align-items: baseline; padding: var(--month-top) 2px var(--month-bottom); font-weight: 600; font-size: 13px; }
 .month-count { color: var(--text-mid); font-weight: 400; font-size: 12px; }
 .add-wrap { flex: none; padding: calc(var(--add-wrap-y) + 2px) 28px; padding-bottom: max(calc(var(--add-wrap-y) + 2px), env(safe-area-inset-bottom)); }
-.add-bar { width: 100%; height: var(--add-h); display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--add-btn); border: 1px dashed var(--add-btn-border); color: var(--add-btn-text); border-radius: var(--radius); font-size: 14px; }
+.add-bar { width: 100%; height: var(--add-h); display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--add-btn); border: 1px solid var(--add-btn-border); color: var(--add-btn-text); border-radius: var(--radius); font-size: 14px; }
 .add-bar:hover { background: var(--add-btn-hover); color: var(--text-mid); }
 
 /* Task card */
