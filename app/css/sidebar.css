@@ -1,0 +1,45 @@
+/* The left side (Components/Sidebar.razor): one box, laid out like the Windows app's. The fills and --pane-mid come from
+   PaneLook, so the names stay readable in every theme. Loaded before app.css, which adapts it to phones and pictures. */
+.sidebar { --pane-mid: var(--text-mid); width: 240px; flex: none; display: flex; flex-direction: column; padding: 10px 0 10px 12px; }
+.side-box { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: calc(var(--row-y) + 5px) 0 4px; background: var(--header); border: 1px solid var(--border); border-radius: 9px; }
+.side-scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.side-top { flex: none; padding: 0 8px; }
+.side-cats { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px; }
+
+.list-btn { --fill: var(--surface); --fill-hover: var(--surface-hover); --fill-on: var(--accent-bg); display: flex; align-items: center; gap: 10px; height: var(--side-h); padding: 0 9px;
+    margin-bottom: var(--list-btn-gap); border: 1px solid transparent; border-radius: 7px; background: var(--fill); cursor: pointer; user-select: none; font-weight: 600; font-size: 13.5px; }
+.list-btn:hover { background: var(--fill-hover); }
+.list-btn.selected { background: var(--fill-on); }
+.list-btn .side-count { color: var(--text); font-weight: 400; }
+.side-icon { width: 18px; text-align: center; flex: none; display: inline-flex; justify-content: center; }
+.side-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-count { color: var(--pane-mid); font-size: 12px; }
+.show-in { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--row-y) + 4px) 9px 4px; color: var(--pane-mid); font-size: 11.5px; font-weight: 600; }
+.tick-all { display: inline-flex; gap: 5px; align-items: center; font-weight: 400; }
+.side-item { display: flex; align-items: center; gap: 10px; min-height: var(--side-h); padding: 0 9px; margin-bottom: var(--side-gap); border-radius: 7px; cursor: pointer; user-select: none; border: 1px solid transparent; font-size: 13.5px; }
+.side-item:hover { background: var(--surface-hover); }
+.side-item.selected { background: var(--accent-bg); border-color: var(--accent-border); font-weight: 600; }
+.side-item.selected .side-count { color: var(--text); }
+.side-item.all .side-icon { color: var(--pane-mid); }
+.side-item.off .side-label { color: var(--pane-mid); }
+.side-item.archived { opacity: .6; }
+.tick-space { width: 17px; flex: none; }
+.archive-toggle { display: flex; align-items: center; gap: 6px; padding: 8px 9px; color: var(--pane-mid); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.side-foot { flex: none; display: flex; align-items: center; gap: 12px; margin: 2px 8px 0; padding: calc(var(--row-y) + 4px) 10px; background: none; border: none; border-radius: 7px; color: var(--text); font-size: 13.5px; text-align: left; }
+.side-foot:hover { background: var(--surface-hover); }
+.list-btn.drop-on, .side-item.drop-on { background: var(--accent-bg); border-color: var(--accent); }
+
+/* A very low window (a phone on its side): the categories would get no room, so everything scrolls together. */
+@media (max-height: 460px) {
+    .side-scroll { display: block; overflow-y: auto; }
+    .side-cats { overflow: visible; }
+}
+
+/* With a mouse, the scroll bar lies in the box's edge: the counts stay in line with the lists above. */
+@media (pointer: fine) and (min-height: 460.02px) {
+    @supports selector(::-webkit-scrollbar) {
+        .side-cats { scrollbar-gutter: stable; padding-right: 0; }
+        .side-cats::-webkit-scrollbar { width: 8px; }
+        .side-cats::-webkit-scrollbar-thumb { border-width: 2px; }
+    }
+}

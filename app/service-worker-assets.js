@@ -1,5 +1,5 @@
 self.assetsManifest = {
-  "version": "DjG6Mw5O-PgV38vz9",
+  "version": "dLbDcg5e-v6aVUoXb",
   "assets": [
     {
       "hash": "sha256-4vgogAHu+84ElPbzRVOvfwSDWq/cRNfa4vLg8G6wRY0=",
@@ -74,12 +74,12 @@ self.assetsManifest = {
       "url": "_framework/Microsoft.JSInterop.nuyao6tm2s.wasm"
     },
     {
-      "hash": "sha256-mStleuQKuBc15UJ+BHnJlTKiisuCyE2loWeeD5NJRw8=",
-      "url": "_framework/RoutineTasks.Core.t7sbo0vv94.wasm"
+      "hash": "sha256-OuKfGkWTCrkqo/golCB5VSkM6M46lfARKHupU8qstqY=",
+      "url": "_framework/RoutineTasks.Core.mt57dbl5h9.wasm"
     },
     {
-      "hash": "sha256-b0LLJzSe3Cq/HovmASLZkMc2GJZeYgjANOx9vx7xoYg=",
-      "url": "_framework/RoutineTasks.Web.5fnwzvev2l.wasm"
+      "hash": "sha256-n1/1U88mTcGDvxFfWomecxs7ddgha77SENbugatmTeQ=",
+      "url": "_framework/RoutineTasks.Web.x8y4aovup0.wasm"
     },
     {
       "hash": "sha256-acAtsL5QPwyqiXCwBuouC6GznfXzdKlfi7qBwOaZJyA=",
@@ -134,8 +134,8 @@ self.assetsManifest = {
       "url": "_framework/System.IO.Pipelines.b3ldvk867i.wasm"
     },
     {
-      "hash": "sha256-B1fKmgewlMwY5YyxEXOWMv/5SaTKH/ysRK9B9uxfEQM=",
-      "url": "_framework/System.Linq.v6hoim45ec.wasm"
+      "hash": "sha256-qhNiEypESwb1mFUZx/dOVbyY7QOKhoQibcnGEPzb1sM=",
+      "url": "_framework/System.Linq.u6ua9rcyn8.wasm"
     },
     {
       "hash": "sha256-SmXjYj9MGxI5D/hXxX9wbMN1p83ISJcIAyoUumRpkf4=",
@@ -158,8 +158,8 @@ self.assetsManifest = {
       "url": "_framework/System.ObjectModel.chs2rv733j.wasm"
     },
     {
-      "hash": "sha256-gx+ximx32LUhKB8YwBEIQk2p4wk27h4i4N2CqAke+b4=",
-      "url": "_framework/System.Private.CoreLib.rqwjjgcgtr.wasm"
+      "hash": "sha256-9RAC92e7aa8ZDCVWAyR0LZQu4VAVpCyIO8ZzNFR1dyo=",
+      "url": "_framework/System.Private.CoreLib.dub489z0nv.wasm"
     },
     {
       "hash": "sha256-YpUiftcQDwN5Slz8sgLsVY6l8n/Wm2lj9tRP8W263iI=",
@@ -174,12 +174,12 @@ self.assetsManifest = {
       "url": "_framework/System.Private.Xml.Linq.6jv50a6y4p.wasm"
     },
     {
-      "hash": "sha256-h1Jht/9TRzAoUOdZn6oiNl9IR+Lu8L4TnTOWKVS0OcY=",
-      "url": "_framework/System.Runtime.InteropServices.JavaScript.vyyy9pol73.wasm"
+      "hash": "sha256-6vidG5EECpahlhSVyCRpy5WDc9adPVwzPn1vUM+JZ1A=",
+      "url": "_framework/System.Runtime.21jbaichry.wasm"
     },
     {
-      "hash": "sha256-wHMvuV9uUXtKv6+g2VD/OomuVBbM74YbHWa/7NDjSTk=",
-      "url": "_framework/System.Runtime.wszu7bv0a9.wasm"
+      "hash": "sha256-h1Jht/9TRzAoUOdZn6oiNl9IR+Lu8L4TnTOWKVS0OcY=",
+      "url": "_framework/System.Runtime.InteropServices.JavaScript.vyyy9pol73.wasm"
     },
     {
       "hash": "sha256-2MkTDve1wS8LgttznvWx/vI5OcGkmWEPvP50O0uZJKg=",
@@ -226,16 +226,16 @@ self.assetsManifest = {
       "url": "_framework/blazor.webassembly.js.map"
     },
     {
-      "hash": "sha256-VPLouXl5WMEiR4aMgvadEQ9qEToapdNWOMmAjxvSOwE=",
-      "url": "_framework/dotnet.gltuljak7t.js"
-    },
-    {
       "hash": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
       "url": "_framework/dotnet.native.816pn5h37b.js"
     },
     {
       "hash": "sha256-0ot1omVhjrnrqWY3wAYV5gOWp7cgOdDM+GCT/7D5fAg=",
       "url": "_framework/dotnet.native.qdg56jaw05.wasm"
+    },
+    {
+      "hash": "sha256-7YZPT/7cr6c2K1TbiH9ABzWhj6SMh42ag1LtFl6p8qY=",
+      "url": "_framework/dotnet.p136q2pwrw.js"
     },
     {
       "hash": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
@@ -258,8 +258,12 @@ self.assetsManifest = {
       "url": "config.json"
     },
     {
-      "hash": "sha256-/kI/I6cGdgAATrOYBz+cHzCqBGfShvDfeRmbL0yl77E=",
+      "hash": "sha256-2ZIt4sGiA62WFgB1nYn0Sawild1JDUTXpYHn592zRDw=",
       "url": "css/app.css"
+    },
+    {
+      "hash": "sha256-YUkVrkeM9Hqr4ka0K6pQ6b8jMSNYBfK/CRdIkmV4Wrs=",
+      "url": "css/sidebar.css"
     },
     {
       "hash": "sha256-M8pEmIVZgzO/BbuqUlx6ZPubhqoGDpoLEyzcAMBd3lM=",
@@ -270,7 +274,7 @@ self.assetsManifest = {
       "url": "icon-512.png"
     },
     {
-      "hash": "sha256-PgV38vz9N1SKLC9f2FH6pbGNChpiFyz6EMR9TMj0k2E=",
+      "hash": "sha256-v6aVUoXbNrX+f//gbS4UKB8Q0CtieF66SO/pMj6qoKo=",
       "url": "index.html"
     },
     {
